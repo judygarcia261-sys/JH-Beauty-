@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JH Beauty & Skin Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fcf9f5;
+            --primary-color: #8c7361; /* Brown from flyers */
+            --accent-color: #d4af37; /* Gold */
+            --text-color: #333333;
+            --light-bg: #fff;
+            --section-bg: #faefe8; /* Soft pinkish-beige */
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-color);
+        }
+
+        /* Banner */
+        .banner {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: cover;
+            display: block;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: var(--section-bg);
+            border-bottom: 2px solid #f0e6d2;
+            position: relative;
+        }
+
+        .logo-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid var(--primary-color);
+            margin: -80px auto 20px;
+            display: block;
+            background: #fff;
+            object-fit: cover;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .tagline {
+            font-style: italic;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .contact-info {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 30px;
+            background: var(--light-bg);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .contact-info p { margin-bottom: 12px; }
+        
+        .contact-info a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .contact-info a:hover {
+            color: var(--accent-color);
+        }
+        
+        /* New CTA Button Style */
+        .cta-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 15px 35px;
+            background-color: var(--primary-color);
+            color: #fff !important;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 30px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 10px rgba(140, 115, 97, 0.3);
+        }
+        
+        .cta-button:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        /* Map Container Style */
+        .map-container {
+            margin-top: 35px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border: 1px solid #eee;
+        }
+
+        .menu-section { margin-bottom: 80px; }
+        
+        .menu-section h2 { 
+            text-align: center; 
+            font-size: 2.5rem; 
+            margin-bottom: 10px; 
+        }
+        
+        .menu-subtitle {
+            text-align: center; 
+            font-size: 1rem; 
+            color: #777;
+            margin-bottom: 30px; 
+            font-style: italic;
+        }
+
+        .service-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            background: var(--light-bg);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        
+        @media(min-width: 768px) {
+            .service-layout {
+                flex-direction: row;
+                align-items: flex-start;
+            }
+            .service-layout > div {
+                flex: 1;
+            }
+            .service-layout > .service-img {
+                flex: 0 0 350px;
+            }
+        }
+
+        .service-img img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .price-category {
+            margin-bottom: 20px;
+        }
+
+        .price-category h3 {
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+        }
+
+        .price-item, .price-item-gendered {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            border-bottom: 1px dashed #eee;
+            padding-bottom: 5px;
+        }
+        
+        .price-item span:first-child { font-weight: 500; }
+        .price-item span:last-child { font-weight: 400; color: var(--primary-color); }
+
+        .gender-header {
+            display: flex;
+            justify-content: flex-end;
+            font-size: 0.8rem;
+            color: #888;
+            margin-bottom: 10px;
+        }
+        
+        .gender-header span, .prices-col span {
+            width: 70px;
+            text-align: right;
+            font-weight: 400;
+            color: var(--primary-color);
+        }
+        
+        .prices-col { display: flex; }
+
+        footer {
+            text-align: center; 
+            padding: 40px 20px;
+            background-color: var(--primary-color);
+            color: #fff; 
+            margin-top: 50px;
+        }
+        
+        footer p {
+            margin: 5px 0;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cover Image -->
+    <img src="Cover Photo.png" alt="Beauty & Skin Studio Cover" class="banner">
+
+    <header>
+        <!-- Logo -->
+        <img src="JH Logo.png" alt="JH Beauty & Skin Studio Logo" class="logo-img">
+        <h1>Beauty & Skin Studio</h1>
+        <p class="tagline">✨ Soft glam . Skin . Nails . Lashes ✨</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- Contact & Bio Information -->
+        <section class="contact-info">
+            <h3>Visit Us in Surigao City</h3>
+            <br>
+            <p>📍 <strong>Address:</strong> 2nd Floor Salinas Building, Rizal Street, Brgy. Washington, Surigao City, Philippines, 8400</p>
+            <!-- Clickable Phone Numbers -->
+            <p>📞 <strong>Phone:</strong> <a href="tel:+639975731647">+63 997 573 1647</a> | <a href="tel:+639951561415">+63 995 156 1415</a></p>
+            <p>📱 <strong>TikTok:</strong> <a href="https://tiktok.com/@beautyskinstudio21" target="_blank">@beautyskinstudio21</a></p>
+            <!-- Clickable Facebook Page -->
+            <p>💻 <strong>Facebook:</strong> <a href="https://www.facebook.com/search/top/?q=Beauty%20%26%20Skin%20Studio%202.0" target="_blank">Beauty & Skin Studio 2.0</a></p>
+            
+            <!-- Book Appointment CTA Button -->
+            <a href="https://m.me/beautyskinstudio21" target="_blank" class="cta-button">Book your appointment now</a>
+
+            <!-- Embedded Google Map -->
+            <div class="map-container">
+                <iframe 
+                    width="100%" 
+                    height="350" 
+                    frameborder="0" 
+                    scrolling="no" 
+                    marginheight="0" 
+                    marginwidth="0" 
+                    src="https://maps.google.com/maps?q=9.7867092,125.4919725&hl=en&z=17&output=embed"
+                    style="display: block;">
+                </iframe>
+            </div>
+        </section>
+
+        <!-- Eyelashes -->
+        <div class="menu-section">
+            <h2>Eyelash Extension</h2>
+            <p class="menu-subtitle">Life isn't perfect, but your lashes can be.</p>
+            
+            <div class="service-layout">
+                <div class="service-img">
+                    <img src="Eyelash Extension.png" alt="Eyelash Extension Services">
+                </div>
+                <div>
+                    <div class="price-category">
+                        <h3>Eyelash</h3>
+                        <div class="price-item"><span>Classic</span><span>₱ 450</span></div>
+                        <div class="price-item"><span>Hybrid</span><span>₱ 499</span></div>
+                        <div class="price-item"><span>Cat Eye</span><span>₱ 800</span></div>
+                        <div class="price-item"><span>Wispy</span><span>₱ 900</span></div>
+                        <div class="price-item"><span>Removal</span><span>₱ 100</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Beauty Treatment / Semi-Permanent -->
+        <div class="menu-section">
+            <h2>Beauty Treatment</h2>
+            <p class="menu-subtitle">Enhance your beauty, embrace your confidence.</p>
+            
+            <div class="service-layout" style="flex-direction: row-reverse;">
+                <div class="service-img">
+                    <img src="Semi-Permanent make-up & Warts Removal.png" alt="Semi-Permanent Makeup & Warts Removal">
+                </div>
+                <div>
+                    <div class="price-category">
+                        <h3>Semi-Permanent Makeup</h3>
+                        <div class="price-item"><span>Lip Tattoo</span><span>₱ 1,500</span></div>
+                        <div class="price-item"><span>Microshading</span><span>₱ 2,999</span></div>
+                        <div class="price-item"><span>Retouch</span><span>₱ 2,000</span></div>
+                    </div>
+                    <div class="price-category">
+                        <h3>Warts Removal</h3>
+                        <div class="price-item"><span>Face</span><span>₱ 1,000</span></div>
+                        <div class="price-item"><span>Neck</span><span>₱ 1,499</span></div>
+                        <div class="price-item"><span>Unlimited</span><span>₱ 5,000</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Waxing -->
+        <div class="menu-section">
+            <h2>Waxing</h2>
+            <p class="menu-subtitle">Silky smooth confidence starts with a perfect wax.</p>
+            
+            <div class="service-layout">
+                <div class="service-img">
+                    <img src="Waxing.png" alt="Waxing Services">
+                </div>
+                <div>
+                    <div class="price-category">
+                        <h3>Waxing Services</h3>
+                        <div class="gender-header"><span>WOMAN</span><span>MAN</span></div>
+                        <div class="price-item-gendered"><span>Upper Lip</span><div class="prices-col"><span>₱ 130</span><span>₱ 170</span></div></div>
+                        <div class="price-item-gendered"><span>Lower Lip</span><div class="prices-col"><span>₱ 130</span><span>₱ 170</span></div></div>
+                        <div class="price-item-gendered"><span>Under Arms</span><div class="prices-col"><span>₱ 230</span><span>₱ 280</span></div></div>
+                        <div class="price-item-gendered"><span>Arms</span><div class="prices-col"><span>₱ 350</span><span>₱ 400</span></div></div>
+                        <div class="price-item-gendered"><span>Chest</span><div class="prices-col"><span>₱ 300</span><span>₱ 550</span></div></div>
+                        <div class="price-item-gendered"><span>Stomach</span><div class="prices-col"><span>₱ 250</span><span>₱ 899</span></div></div>
+                        <div class="price-item-gendered"><span>Back</span><div class="prices-col"><span>₱ 350</span><span>₱ 1,000</span></div></div>
+                        <div class="price-item-gendered"><span>Bikini</span><div class="prices-col"><span>₱ 300</span><span>-</span></div></div>
+                        <div class="price-item-gendered"><span>Brazilian</span><div class="prices-col"><span>₱ 600</span><span>-</span></div></div>
+                        <div class="price-item-gendered"><span>Half Legs</span><div class="prices-col"><span>₱ 500</span><span>₱ 650</span></div></div>
+                        <div class="price-item-gendered"><span>Full Legs</span><div class="prices-col"><span>₱ 650</span><span>₱ 750</span></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nails -->
+        <div class="menu-section">
+            <h2>Nail Treatment</h2>
+            <p class="menu-subtitle">Clean nails, clear mind</p>
+            
+            <div class="service-layout" style="flex-direction: row-reverse;">
+                <div class="service-img">
+                    <img src="Nail Treatment.png" alt="Nail Treatment Services">
+                </div>
+                <div>
+                    <div class="price-category">
+                        <h3>Nail Treatment</h3>
+                        <div class="gender-header"><span>WOMEN</span><span>MEN</span></div>
+                        <div class="price-item-gendered"><span>Regular Mani</span><div class="prices-col"><span style="text-align: left; width: 60px;">₱ 150</span><span>₱ 170</span></div></div>
+                        <div class="price-item-gendered"><span>Regular Pedi</span><div class="prices-col"><span style="text-align: left; width: 60px;">₱ 170</span><span>₱ 200</span></div></div>
+                        <div class="price-item"><span>Gel Mani</span><span>₱ 450</span></div>
+                        <div class="price-item"><span>Gel Pedi</span><span>₱ 499</span></div>
+                        <div class="price-item"><span>Gel Removal</span><span>₱ 100</span></div>
+                        <div class="price-item-gendered"><span>Foot Spa (Whitening)</span><div class="prices-col"><span style="text-align: left; width: 60px;">₱ 400</span><span>₱ 500</span></div></div>
+                    </div>
+                    <div class="price-category">
+                        <h3>Nail Extension</h3>
+                        <div class="price-item"><span>Soft Gel</span><span>₱ 899</span></div>
+                        <div class="price-item"><span>Design</span><span>₱ 100</span></div>
+                        <div class="price-item"><span>Stone</span><span>₱ 50</span></div>
+                        <div class="price-item"><span>French Tip</span><span>₱ 100</span></div>
+                        <div class="price-item"><span>3D</span><span>₱ 100</span></div>
+                        <div class="price-item"><span>Gel Extension Removal</span><span>₱ 299</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RF Treatment -->
+        <div class="menu-section">
+            <h2>RF Treatment</h2>
+            <p class="menu-subtitle">Strong, confident, and beautifully slim</p>
+            
+            <div class="service-layout">
+                <div class="service-img">
+                    <img src="RF Treatment.png" alt="RF Treatment Services">
+                </div>
+                <div>
+                    <div class="price-category">
+                        <h3>Non-Surgical Treatment</h3>
+                        <div class="price-item"><span>RF Face or Arm</span><span>₱ 599</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <h2>JH Beauty & Skin Studio</h2>
+        <p>Surigao City, Philippines</p>
+        <p>&copy; 2026 All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
